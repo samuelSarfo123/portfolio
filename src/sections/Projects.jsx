@@ -16,20 +16,17 @@ export default function Projects() {
         <div className="projects-list">
           {projects.map((project) => (
             <article key={project.id} className="project-card">
-              <div className="project-image-grid">
-                {[project.image, project.secondImage].map((image, index) => (
+              <div className="project-card-preview">
                   <a
-                    key={image}
                     className="project-screenshot"
-                    href={image}
+                    href={project.image}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Open ${project.name} screenshot ${index + 1} in a new tab`}
+                    aria-label={`Open ${project.name} screenshot in a new tab`}
                   >
-                    <img className="project-image" src={image} alt="" loading="lazy" />
+                    <img className="project-image" src={project.image} alt="" loading="lazy" />
                     <span>View full screenshot</span>
                   </a>
-                ))}
               </div>
 
               <div className="project-content">
