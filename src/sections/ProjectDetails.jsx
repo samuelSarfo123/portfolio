@@ -1,4 +1,5 @@
 import { FaGithub } from "react-icons/fa";
+import ScreenshotPreview from "../components/ScreenshotPreview";
 
 export default function ProjectDetails({ project }) {
   const screenshots = [
@@ -42,17 +43,13 @@ export default function ProjectDetails({ project }) {
             <h2 id="project-screenshots">Screenshots</h2>
             <div className="project-image-grid project-detail-gallery">
               {screenshots.map(({ src, label, className }) => (
-                <a
+                <ScreenshotPreview
                   key={label}
-                  className={`project-screenshot ${className}`}
-                  href={src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} ${label.toLowerCase()} screenshot in a new tab`}
-                >
-                  <img className="project-image" src={src} alt="" loading="lazy" />
-                  <span>{label} view</span>
-                </a>
+                  className={className}
+                  src={src}
+                  label={`${label} view`}
+                  description={`${project.name} ${label.toLowerCase()} screenshot`}
+                />
               ))}
             </div>
           </section>

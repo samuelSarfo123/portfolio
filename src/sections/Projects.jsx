@@ -1,4 +1,5 @@
 import { projects } from "./projectData";
+import ScreenshotPreview from "../components/ScreenshotPreview";
 
 export default function Projects() {
     return(
@@ -17,16 +18,11 @@ export default function Projects() {
           {projects.map((project) => (
             <article key={project.id} className="project-card">
               <div className="project-card-preview">
-                  <a
-                    className="project-screenshot"
-                    href={project.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.name} screenshot in a new tab`}
-                  >
-                    <img className="project-image" src={project.image} alt="" loading="lazy" />
-                    <span>View full screenshot</span>
-                  </a>
+                <ScreenshotPreview
+                  src={project.image}
+                  label="View full screenshot"
+                  description={`${project.name} screenshot`}
+                />
               </div>
 
               <div className="project-content">

@@ -430,8 +430,70 @@ body {
 
 .project-screenshot {
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: inherit;
+  font: inherit;
+  text-align: start;
   text-decoration: underline;
+  cursor: pointer;
+}
+
+html:has(.screenshot-viewer[open]) {
+  overflow: hidden;
+}
+
+.screenshot-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 1rem), 72rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #111827;
+  color: #fff;
+}
+
+.screenshot-viewer::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.screenshot-viewer-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.screenshot-viewer-toolbar button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screenshot-viewer-toolbar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.screenshot-viewer-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 5rem);
+  margin-inline: auto;
 }
 
 .project-screenshot:focus-visible {
